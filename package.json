@@ -1,0 +1,40 @@
+{
+  "name": "live-agent-swarm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time multi-cursor AI agent swarm execution system with parallel Playwright verification and Figma-style spatial canvas",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,green \"tsx watch server/index.ts\" \"vite\"",
+    "dev:server": "tsx server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "start:bg": "node -e \"const {spawn}=require('child_process'),fs=require('fs');fs.mkdirSync('workspace',{recursive:true});const out=fs.openSync('workspace/server.log','a');const p=spawn('./node_modules/.bin/tsx',['server/index.ts'],{detached:true,stdio:['ignore',out,out]});fs.writeFileSync('workspace/server.pid',String(p.pid));p.unref();console.log('Swarm server running in background, pid:',p.pid);\"",
+    "stop:bg": "node -e \"const fs=require('fs');if(fs.existsSync('workspace/server.pid')){const pid=Number(fs.readFileSync('workspace/server.pid','utf8'));try{process.kill(pid,'SIGTERM');console.log('Stopped pid',pid);}catch(e){console.log('Already stopped');}fs.unlinkSync('workspace/server.pid');}\"",
+    "typecheck": "tsc --noEmit",
+    "benchmark": "tsx scripts/benchmark.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "playwright-core": "^1.52.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
