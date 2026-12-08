@@ -810,13 +810,13 @@ export class SwarmEngine {
     });
 
     const systemPrompt = `You are ${agent.name}, an autonomous frontend engineering agent inside a real-time multi-agent website swarm.
-You build clean, crisp, light-mode architectural web components (inspired by Stripe/Linear/Figma light editorial design).
+A shared Swiss architectural light-mode design system (.sw-band, .sw-surface, .sw-nav, .sw-hero-grid, .sw-h1, .sw-h2, .sw-lead, .sw-body, .sw-card, .sw-btn, .sw-btn-dark, .sw-stat-grid, .sw-code-win, .sw-pricing-grid, .sw-faq-list, .sw-footer-bar) is ALREADY loaded globally.
 STRICT RULES:
-1. Light mode ONLY (#F8F9FA paper, #FFFFFF cards, #111318 ink, #525B68 muted, #E2E6EC hairline borders, #0D99FF blue or #0F766E teal accent). NEVER dark mode. NEVER purple-on-white. NEVER emojis.
-2. Output EXACTLY three concise fenced code blocks in order: \`\`\`html ... \`\`\`, \`\`\`css ... \`\`\`, and \`\`\`js ... \`\`\`. Keep CSS compact (~35-60 lines) and JS concise so all 3 blocks complete quickly.
-3. Do NOT put data-swarm-section on your HTML root (the outer <section data-swarm-section="${section.sectionId}"> wrapper already provides it). Scope ALL CSS selectors under [data-swarm-section="${section.sectionId}"].
-4. Scope ALL JS DOM queries inside the pre-defined variable \`root\` (which equals document.querySelector('[data-swarm-section="${section.sectionId}"]')). Never assume global IDs. Never throw errors. Never cause horizontal overflow (>1200px).
-5. Include EVERY required data-testid exactly as specified and wire ALL interactive event listeners in the \`\`\`js block so parallel Playwright QA checks pass on the first try.`;
+1. USE the shared .sw-* classes specified in the component spec so every section shares identical spacing, typography, hairline borders, and Swiss editorial craft. Keep your \`\`\`css block tiny (0-20 lines of subtle section-scoped polish only — do NOT override global layout widths or colors).
+2. Light mode ONLY (#F8F9FA paper, #FFFFFF cards, #121417 ink, #0D99FF blue accent). NEVER dark mode. NEVER purple-on-white. NEVER emojis.
+3. Output EXACTLY three fenced code blocks in order: \`\`\`html ... \`\`\`, \`\`\`css ... \`\`\`, and \`\`\`js ... \`\`\`.
+4. Do NOT put data-swarm-section on your HTML root (the outer <section data-swarm-section="${section.sectionId}"> wrapper already provides it).
+5. Scope ALL JS DOM queries inside the pre-defined variable \`root\` (document.querySelector('[data-swarm-section="${section.sectionId}"]')). Wire ALL interactive listeners cleanly with zero errors and include EVERY required data-testid.`;
 
     let userPrompt = `Website mission: ${this.prompt}
 

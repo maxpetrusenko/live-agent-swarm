@@ -284,13 +284,22 @@ export class PlaywrightPool {
             if (!visible) throw new Error(`Element ${spec.selector} is not visible`);
           }
 
-          await page.waitForTimeout(80);
+          await page.waitForTimeout(60);
 
           if (spec.assertSelector) {
-            const afterVal = await this.readElementState(
+            let afterVal = await this.readElementState(
               page,
               `${sectionSelector} ${spec.assertSelector}`
             );
+            if (spec.expectChange && afterVal === beforeVal) {
+              for (let attempt = 0; attempt < 4 && afterVal === beforeVal; attempt++) {
+                await page.waitForTimeout(60);
+                afterVal = await this.readElementState(
+                  page,
+                  `${sectionSelector} ${spec.assertSelector}`
+                );
+              }
+            }
             if (spec.expectChange && afterVal === beforeVal) {
               throw new Error(
                 `Expected ${spec.assertSelector} state to change after ${spec.action} on ${spec.selector}, stayed "${beforeVal.slice(0, 60)}"`

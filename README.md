@@ -4,7 +4,11 @@ A real-time multi-cursor AI agent swarm execution system with parallel isolated 
 
 Inspired visually by [`califa/swarm-site`](https://github.com/califa/swarm-site), rebuilt underneath with **real concurrent execution**, **real disk artifacts**, and **deterministic browser verification** rather than scripted animation.
 
-![Live Agent Swarm Studio](./docs/assets/studio-ui.png)
+![Live Agent Swarm building, verifying, and recovering a real site](./docs/assets/swarm-demo.gif)
+
+*Unscripted live capture: 8 concurrent agents streaming real HTML/CSS/JS to disk, running parallel isolated Playwright `BrowserContext` assertions, catching a real injected disk fault on `#pricing`, and auto-patching it back to green.*
+
+> Full-resolution video (`docs/assets/swarm-demo.mp4`), social post drafts (`docs/post-and-video-kit.md`), and full-page built site capture (`docs/assets/built-site-full.png`) are included in the repo.
 
 ## What Makes It Real
 
@@ -77,14 +81,14 @@ This runs a full multi-agent build from scratch, verifies overlapping real execu
 
 | Metric | Measured Result |
 |---|---|
-| Initial 6-section build + 28/28 Playwright checks | **15.1 s** (`$0.0192`) |
-| Full run + real disk fault injection + auto-recovery | **20.99 s** (`$0.0216`) |
+| Initial 6-section build + 28/28 Playwright checks | **6.5 s** (`$0.0097`) |
+| Full run + real disk fault injection + auto-recovery | **14.6 s** (`$0.0115`) |
 | Peak concurrent agents executing real work | **6** simultaneous agents |
-| Overlapping cross-agent execution span pairs | **34** verified overlapping pairs |
-| Total real actions / throughput | **421** actions (**20.05 actions/sec**) |
-| Median action latency | **120 ms** |
-| Failures detected / automatically recovered | **2 / 2** (100% recovery) |
-| Deterministic Playwright checks passed | **28 / 28** (zero console errors, zero overflow) |
+| Overlapping cross-agent execution span pairs | **33** verified overlapping pairs |
+| Total real actions / throughput | **259** actions (**17.79 actions/sec**) |
+| Median action latency | **85 ms** |
+| Failures detected / automatically recovered | **1 / 1** (100% recovery) |
+| Deterministic Playwright checks passed | **28 / 28** (zero console errors, `0px` overflow) |
 | Local Orca runtime integration | Connected (`runtimeState: ready`) |
 
 ## License

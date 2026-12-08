@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { SWARM_DESIGN_SYSTEM_CSS } from "../../server/designSystem";
 import type { SectionArtifact } from "../types";
 
 interface LiveSectionItemProps {
@@ -9,7 +10,6 @@ function LiveSectionItem({ section }: LiveSectionItemProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const lastExecutedVersionRef = useRef<number>(0);
 
-  // Execute section's scoped JS inside its live DOM root when a new built version lands
   useEffect(() => {
     if (!hostRef.current) return;
     if (section.version === 0 || !section.js.trim()) return;
@@ -18,29 +18,16 @@ function LiveSectionItem({ section }: LiveSectionItemProps) {
 
     try {
       const root = hostRef.current;
-      const fn = new Function("root", section.js);
+      const fn = new Function("root", `{\n${section.js}\n}`);
       fn(root);
     } catch {
-      // Errors are captured and surfaced deterministically by Playwright verification
+      // Captured deterministically by Playwright verification
     }
   }, [section.version, section.js, section.html]);
 
   const activeHtml = section.html.trim()
     ? section.html
     : section.streamPreview.trim();
-
-  const statusText =
-    section.status === "verified"
-      ? `VERIFIED v${section.version} (${section.verifiedChecks.filter((c) => c.passed).length}/${section.verifiedChecks.length})`
-      : section.status === "failed"
-        ? `FAULT DETECTED v${section.version}`
-        : section.status === "building"
-          ? `STREAMING LIVE...`
-          : section.status === "verifying"
-            ? `PLAYWRIGHT VERIFYING v${section.version}`
-            : section.status === "built"
-              ? `BUILT v${section.version}`
-              : `QUEUED`;
 
   return (
     <section
@@ -51,11 +38,6 @@ function LiveSectionItem({ section }: LiveSectionItemProps) {
       ref={hostRef}
     >
       {section.css.trim() && <style>{section.css}</style>}
-
-      <div className={`section-meta-tag ${section.status}`}>
-        <span>#{section.sectionId}</span>
-        <span>{statusText}</span>
-      </div>
 
       {activeHtml ? (
         <div
@@ -72,10 +54,8 @@ function LiveSectionItem({ section }: LiveSectionItemProps) {
           className="section-placeholder"
           style={{ minHeight: `${section.expectedHeight}px` }}
         >
-          <div className="section-placeholder-title">{section.title}</div>
           <div className="section-placeholder-meta">
-            slot: {section.sectionId} | target: 1200 x {section.expectedHeight}px |{" "}
-            {section.lockedBy ? `locked by ${section.lockedBy}` : "awaiting builder agent"}
+            {section.title} ({section.expectedHeight}px)
           </div>
         </div>
       )}
@@ -90,7 +70,8 @@ interface LiveSiteCanvasProps {
 
 export function LiveSiteCanvas({ sections, canvasRef }: LiveSiteCanvasProps) {
   return (
-    <div className="site-canvas" ref={canvasRef}>
+    <div className="site-canvas sw-site-root" ref={canvasRef}>
+      <style>{SWARM_DESIGN_SYSTEM_CSS}</style>
       {sections.map((section) => (
         <LiveSectionItem key={section.sectionId} section={section} />
       ))}

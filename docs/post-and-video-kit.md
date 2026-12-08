@@ -1,80 +1,84 @@
-# Post, Video, and Repo Launch Kit: Live Agent Swarm Studio
+# Post & Video Kit: Live Agent Swarm Studio
 
-Everything needed to publish the repo, record a clean high-impact demo video, and ship posts on X, LinkedIn, and Medium.
+Ready-to-post drafts (humanized, no fluff) plus the recorded assets in `docs/assets/`:
+- `docs/assets/swarm-demo.mp4` — 1280x800 screen recording of a real multi-cursor build, parallel Playwright clicks, real fault injection, and auto-recovery (upload directly to X or LinkedIn).
+- `docs/assets/swarm-demo.gif` — compressed animated GIF embedded at the top of `README.md`.
 
-## 1. 60-Second Video Shot List (Screen Recording Guide)
+---
 
-Record at `1440x900` or `1920x1080` light mode, 60fps. Open `http://127.0.0.1:4177`.
+## 1. X / Twitter Thread (Copy-Paste Ready)
 
-1. **0:00 - 0:06 (The Hook)**
-   - Frame the blank Figma-style architectural canvas with precision pixel rulers and 8 colored cursors resting in standby.
-   - Voiceover: *"You saw the viral Swarm website where colored cursors build a page as you scroll. That was a scripted animation. I built the real version where actual AI agents write real files and test them in parallel headless browsers."*
-2. **0:06 - 0:22 (Real Parallel Build)**
-   - Click **Launch Swarm** (8 agents or 12 agents).
-   - Watch 6+ colored cursors fly into separate sections at once, acquiring locks, drawing selection frames with live `W x H` dimension badges, and streaming real HTML, CSS, and JS directly into the DOM.
-   - Voiceover: *"Every cursor is a real agent holding a section lock, streaming code to disk, and compiling the live site."*
-3. **0:22 - 0:34 (Parallel Playwright BrowserContexts)**
-   - As sections finish, watch the QA cursors (`Ken`, `Barbara`) land on real buttons, sliders, billing toggles, and FAQ triggers with green click ripples and `PASS` dimension badges.
-   - Voiceover: *"The second a section lands on disk, independent Playwright BrowserContexts click every control, test state changes, and check overflow in parallel without stealing mouse focus."*
-4. **0:34 - 0:46 (Real Fault Injection + Auto-Recovery)**
-   - Click **Inject Fault** in the top bar.
-   - Show `#pricing` flash red as a QA cursor catches the broken handler and horizontal overflow on disk, then watch a Fixer cursor acquire the lock, patch the real file, and turn the section green again.
-   - Voiceover: *"When something actually breaks, Playwright catches the exact trace, flags it red on the canvas, and dispatches a fixer agent to patch and re-verify."*
-5. **0:46 - 0:54 (Pause, Inspect, Live Redirect)**
-   - Click any colored cursor directly on the canvas to open the **Agent Inspector**. Show real tokens, cost, latency, and logs. Type a quick redirect (e.g., *"Change the hero headline to mention 20 parallel cursors"*) and hit **Redirect**.
-6. **0:54 - 1:00 (Proof + Built Site)**
-   - Expand **Concurrency & Checks** at the bottom to show the overlapping Gantt execution timeline and `28/28` deterministic Playwright checks, then click **Built Site** to open the compiled `/site` page and interact with it live.
+**Post 1 (attach `docs/assets/swarm-demo.mp4`):**
+Everyone shared that viral Swarm landing page where colored Figma cursors race down the screen building a website.
 
-## 2. X / Twitter Thread Draft
+It looked great, except it was a scripted scroll animation. Nothing was running.
 
-**Post 1 (Attach 60s video):**
-Everyone loved the viral multi-cursor Swarm landing page demo.
+I built the real version. 8+ AI agents writing real HTML, CSS, and JS files to disk at the same time, tested live by parallel headless Playwright browsers, rendered on a shared multi-cursor canvas.
 
-The only catch: it was a scripted scroll animation.
+No pre-baked animations. Every cursor move, selection box, and click ripple is a real backend event.
 
-So I built the real thing. 8 to 20 real AI agents writing real HTML/CSS/JS files concurrently, verified live by parallel Playwright BrowserContexts, rendered on a Figma-style multi-cursor canvas.
+Repo + how it actually works:
 
-Zero fake animations. Every cursor move is a real execution event.
+**Post 2:**
+Drawing cursors is the easy part. Running parallel agents without them trampling each other is where things actually break.
 
-Here is how it works and the repo:
+Four pieces hold it together:
 
-**Post 2 (Architecture):**
-Under the hood, four pieces keep it fast and honest:
+- Per-section FIFO locks + a task dependency graph so two agents never overwrite the same file.
+- Deterministic local bundling and DOM assertions. LLMs only run when authoring a section or diagnosing a real failure, not for boilerplate steps.
+- One isolated Playwright `BrowserContext` per QA worker. Multiple headless browsers click toggles, drag sliders, and type into inputs at the same time without fighting over OS mouse or keyboard focus.
+- Real fault recovery. Hit "Inject Fault" (or let a real bug slip in) and Playwright catches the exact trace, flashes the section red on the canvas, and dispatches a fixer agent to patch disk and re-verify.
 
-1. Shared task DAG + FIFO resource locks per section so agents never overwrite each other.
-2. Hybrid execution: scaffolding, bundling, and DOM assertions run deterministically in milliseconds; LLMs only run when authoring or fixing real bugs.
-3. Independent Playwright `BrowserContext` per QA agent so multiple browsers click buttons, type into forms, and measure layout geometry simultaneously without stealing focus.
-4. Real failure recovery: if a check fails (or you hit Inject Fault), the section flashes red with the exact trace, a fixer agent patches the file on disk, and Playwright re-verifies.
+**Post 3:**
+You can click any moving cursor on the canvas to inspect its logs, token count, latency, and USD cost. You can pause it, resume it, or redirect it mid-run with a new prompt.
 
-**Post 3 (Control + Proof):**
-You can click any moving cursor on the canvas to inspect its logs, token cost, and lock state, pause or resume it, or redirect it live with a new instruction.
+A run only counts as done when every Playwright assertion passes with zero console errors and zero horizontal overflow. An agent saying "looks good" does not count.
 
-The bottom dock tracks overlapping execution timestamps on a Gantt chart plus deterministic Playwright check results, so completion is proven by real assertions instead of an agent claiming "done".
+Full build + 28 deterministic browser checks runs in ~6.5 seconds (14.6 seconds including live fault injection and auto-recovery) for about one cent on DeepSeek streaming. Also supports Claude CLI and Codex CLI.
 
-**Post 4 (Repo link):**
-Open-sourced the whole stack (Node + TypeScript + React + Playwright + WebSockets, works with DeepSeek streaming, Claude CLI, or Codex CLI):
+**Post 4:**
+Full code is MIT licensed here:
+https://github.com/maxpetrusenko/live-agent-swarm
 
-`https://github.com/maxpetrusenko/live-agent-swarm`
+Run `pnpm install && pnpm build && pnpm start`, open localhost:4177, and watch real cursors build and debug a site live.
 
-Run `pnpm install && pnpm build && pnpm start` and watch a real swarm build and test a site in ~20 seconds.
+---
 
-## 3. LinkedIn / Short Blog Post Draft
+## 2. LinkedIn Post (Copy-Paste Ready)
 
-**Headline:** Turning a Scripted Multi-Cursor Demo Into a Real Parallel AI Agent Execution System
+Attach `docs/assets/swarm-demo.mp4` directly as native video.
 
-A few weeks ago, the `swarm-site` demo made the rounds: dozens of colored Figma-style cursors racing down a page, drawing boxes and typing copy as you scrolled. It looked like the future of software engineering, except underneath it was a choreographed frontend animation.
+That viral multi-cursor Swarm website demo from a while back stuck with me. Colored cursors racing down a page, drawing bounding boxes, typing copy, assembling a full site in seconds.
 
-I wanted to know what it takes to make that exact visual experience real.
+The catch was that it was a scripted scroll animation. There were no agents running behind it.
 
-The hard part is not drawing cursors. The hard part is running 6 to 20+ independent AI agents concurrently without them corrupting shared files, fighting over OS mouse focus, or hallucinating that broken code works.
+I wanted to see what happens if you keep that visual interface, but wire real concurrent execution underneath.
 
-So I built **Live Agent Swarm Studio**:
+Turns out the cursor layer is trivial. Three real problems show up immediately once 6 to 20 agents actually run in parallel:
 
-- **Real concurrency with locks and a task DAG**: Builder agents claim independent website sections through a FIFO lock manager, stream real HTML/CSS/JS to disk, and trigger a deterministic local bundler (`workspace/dist/index.html`).
-- **Parallel isolated Playwright BrowserContexts**: The moment a component is written, QA browser agents spin up isolated Chromium contexts at `1200x900`. Multiple browser agents click toggles, adjust sliders, type into forms, measure bounding boxes, and check for console errors or horizontal overflow at the exact same time, streaming real `(x, y)` coordinates back to the shared canvas.
-- **Deterministic completion and visible recovery**: An agent cannot simply claim a section is done. Playwright tests every interactive state transition. When a real check fails (or when you click "Inject Fault" to break a file on disk), the canvas highlights the exact failure in red, dispatches a fixer agent with the Playwright stack trace, patches the file, and re-runs verification.
-- **Live operator control**: Click any colored cursor to inspect its live logs, latency, and USD cost, pause or resume that worker, or redirect it on the fly.
+1. File collisions and CSS drift. Parallel writers will happily clobber each other's files or produce mismatched styling that looks like six different websites glued together. Giving every section a FIFO resource lock and a shared Swiss design-system stylesheet solved both, and cut build time in half because agents stopped burning tokens writing boilerplate CSS.
+2. Focus stealing. If multiple browser agents test a live page on the same desktop, they steal mouse and keyboard focus. Running each QA agent inside its own isolated Playwright BrowserContext lets them click toggles, drag sliders, type into forms, and measure bounding boxes concurrently while streaming real (x, y) coordinates back to the canvas.
+3. Fake completion. Agents love claiming a component works when a click handler is silently broken. Here, nothing turns green until Playwright clicks the actual controls, asserts state changes in the DOM, and verifies zero console errors and zero horizontal overflow.
 
-Every run records overlapping execution spans, peak concurrency, median action latency, total cost, and deterministic pass/fail checks.
+I also added a live "Inject Fault" button that corrupts a real section on disk mid-demo. You watch a QA cursor hit the broken button, flash the section red with the exact trace, and trigger a fixer agent that locks the section, patches the file, recompiles, and turns it green again.
 
-Full code and benchmark script are in the repo: `https://github.com/maxpetrusenko/live-agent-swarm`
+You can click any moving cursor at any time to inspect its logs, token usage, and cost, pause it, or redirect it live.
+
+Measured on a full 6-section interactive site:
+- 6.5 seconds for the initial build + 28/28 Playwright checks (14.6 seconds including injected fault recovery)
+- 6 simultaneous active workers with 33 verified overlapping execution span pairs
+- 85 ms median action latency
+- $0.0115 total cost on DeepSeek streaming (also wired for Claude CLI and Codex CLI)
+
+Code and benchmark script are public on GitHub:
+https://github.com/maxpetrusenko/live-agent-swarm
+
+---
+
+## 3. 45-Second Voiceover Script (If Recording Narration Over `swarm-demo.mp4`)
+
+- **0:00-0:07**: "You probably saw the viral Swarm website where colored cursors build a page as you scroll. That was a scripted animation. This is the real version."
+- **0:07-0:18**: "Every cursor here is a real agent holding a section lock, streaming real HTML, CSS, and JavaScript to disk, and compiling the page live."
+- **0:18-0:28**: "The second a section lands, isolated Playwright BrowserContexts jump in at the same time—clicking buttons, dragging sliders, typing into forms—without stealing focus."
+- **0:28-0:38**: "Watch what happens when I inject a real bug onto disk. Playwright catches the broken handler, flashes the section red, and dispatches a fixer cursor to patch the file and re-verify."
+- **0:38-0:45**: "Under fifteen seconds including fault recovery, twenty-eight deterministic checks, about one cent to run. Full repo is open source."

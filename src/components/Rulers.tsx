@@ -9,7 +9,7 @@ interface RulersProps {
   activeBoxes: Array<{ agent: AgentState; box: Rect }>;
 }
 
-const RULER_SIZE = 22;
+const RULER_SIZE = 20;
 
 export function Rulers({
   artboardLeft,
@@ -21,7 +21,7 @@ export function Rulers({
 }: RulersProps) {
   const step = 100;
   const topWidth = Math.max(400, viewportW - RULER_SIZE);
-  const leftHeight = Math.max(400, viewportH - 124);
+  const leftHeight = Math.max(400, viewportH - 104);
 
   const originX = artboardLeft - RULER_SIZE;
   const originY = artboardTop - scrollY;

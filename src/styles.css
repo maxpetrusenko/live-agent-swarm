@@ -14,12 +14,12 @@
   --fail-soft: rgba(229, 72, 77, 0.12);
   --warn: #D97706;
   --warn-soft: rgba(217, 119, 6, 0.12);
-  --ruler-bg: #ECEFF4;
-  --ruler-border: #D5DCE6;
+  --ruler-bg: #F0F2F6;
+  --ruler-border: #DDE2EA;
   --ruler-tick: #8B95A5;
-  --ruler-text: #5E6877;
-  --topbar-h: 102px;
-  --ruler-size: 22px;
+  --ruler-text: #657080;
+  --topbar-h: 84px;
+  --ruler-size: 20px;
 }
 
 * {
@@ -30,7 +30,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--paper);
+  background: #F8F9FA;
   color: var(--ink);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -56,37 +56,37 @@ textarea {
   left: 0;
   right: 0;
   z-index: 60;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
 }
 
 .topbar-main {
-  height: 58px;
-  padding: 0 18px;
+  height: 48px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-mark {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.02em;
+  font-size: 15px;
+  letter-spacing: -0.025em;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .brand-glyph {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
   background: var(--ink);
   color: #fff;
   display: grid;
@@ -96,13 +96,13 @@ textarea {
 .prompt-input {
   flex: 1;
   min-width: 220px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: #F8F9FA;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12.5px;
   outline: none;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -113,25 +113,25 @@ textarea {
 }
 
 .control-select {
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .btn {
-  height: 36px;
-  padding: 0 13px;
-  border-radius: 8px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -169,8 +169,8 @@ textarea {
 
 .btn-danger {
   color: var(--fail);
-  border-color: rgba(229, 72, 77, 0.3);
-  background: #fff8f8;
+  border-color: rgba(229, 72, 77, 0.28);
+  background: #fff9f9;
 }
 
 .btn-danger:hover:not(:disabled) {
@@ -191,10 +191,10 @@ textarea {
 
 /* Roster Strip */
 .roster-strip {
-  height: 44px;
-  padding: 0 18px;
-  border-top: 1px solid #edf0f5;
-  background: #fbfcfd;
+  height: 36px;
+  padding: 0 16px;
+  border-top: 1px solid #eef1f5;
+  background: #fcfdfe;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -204,7 +204,7 @@ textarea {
 .roster-agents {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 2px 0;
@@ -215,17 +215,17 @@ textarea {
 }
 
 .agent-chip {
-  height: 28px;
-  padding: 0 10px 0 8px;
+  height: 24px;
+  padding: 0 8px 0 7px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
@@ -241,20 +241,20 @@ textarea {
 }
 
 .agent-chip.paused {
-  opacity: 0.65;
+  opacity: 0.6;
   border-style: dashed;
 }
 
 .agent-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   flex-shrink: 0;
 }
 
 .agent-chip-role {
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   color: var(--muted);
   text-transform: uppercase;
@@ -263,9 +263,9 @@ textarea {
 .roster-summary {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -313,7 +313,7 @@ textarea {
   display: grid;
   place-items: center;
   font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--ruler-text);
 }
 
@@ -323,7 +323,7 @@ textarea {
 
 .rtext {
   font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 500;
   fill: var(--ruler-text);
 }
@@ -339,34 +339,22 @@ textarea {
   margin-top: calc(var(--topbar-h) + var(--ruler-size));
   margin-left: var(--ruler-size);
   min-height: calc(100vh - var(--topbar-h) - var(--ruler-size));
-  padding: 28px 24px 160px;
-  background-color: var(--paper);
-  background-image: radial-gradient(#d4dae3 1px, transparent 1px);
-  background-size: 20px 20px;
+  padding: 0 24px 120px;
+  background-color: #F8F9FA;
 }
 
 .artboard-frame {
   position: relative;
   width: 1200px;
   margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 14px 40px rgba(17, 19, 24, 0.06);
+  background: #F8F9FA;
+  border-left: 1px solid #E4E7EC;
+  border-right: 1px solid #E4E7EC;
   transform-origin: top center;
 }
 
 .artboard-label {
-  position: absolute;
-  top: -24px;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: var(--muted);
+  display: none;
 }
 
 /* Emerging Live Website Sections */
@@ -374,20 +362,13 @@ textarea {
   position: relative;
   width: 1200px;
   min-height: 920px;
-  background: #f8f9fa;
-  border-radius: 10px;
+  background: #F8F9FA;
   overflow: visible;
 }
 
 .live-section-slot {
   position: relative;
   width: 100%;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.2s ease;
-}
-
-.live-section-slot:last-child {
-  border-bottom: none;
 }
 
 .section-placeholder {
@@ -396,29 +377,18 @@ textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   padding: 36px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #f9fafb,
-    #f9fafb 14px,
-    #f2f4f8 14px,
-    #f2f4f8 28px
-  );
-  color: #6b7688;
-}
-
-.section-placeholder-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #3a4352;
+  border-bottom: 1px dashed #DDE2EA;
+  background: #F8F9FA;
+  color: #9BA5B4;
 }
 
 .section-placeholder-meta {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  color: #7c8799;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #9BA5B4;
 }
 
 .stream-caret {

@@ -23,12 +23,14 @@ export const CORE_BLUEPRINTS: SectionBlueprint[] = [
     order: 0,
     expectedHeight: 74,
     requiredTestIds: ["nav-brand", "nav-search", "nav-cta", "nav-status"],
-    designSpec: `Build a crisp light-mode top navigation bar (height ~74px, white #FFFFFF background, hairline bottom border #E2E6EC, padding 0 40px, flexbox space-between).
-Include:
-- Brand mark + name inside [data-testid="nav-brand"] using Space Grotesk bold
-- 4 clean navigation links (#hero, #metrics, #playground, #pricing, #faq)
-- A compact live search input [data-testid="nav-search"] (placeholder "Jump to section...") that filters/shows matching section text inside [data-testid="nav-status"] when typed into
-- A high-contrast dark charcoal CTA button (#111318 bg, #FFFFFF text) [data-testid="nav-cta"] that updates [data-testid="nav-status"] text to "Workspace ready" when clicked.`,
+    designSpec: `Use the shared architectural classes: wrap in <div class="sw-band sw-surface sw-compact"><header class="sw-nav">.
+Left: <a class="sw-brand" data-testid="nav-brand" href="#hero"> with <span class="sw-brand-mark"> (clean minimal geometric SVG) + concise brand name.
+Center: <nav class="sw-nav-links"> with 5 links (#hero, #metrics, #playground, #pricing, #faq).
+Right: <div class="sw-nav-right"> containing:
+- <input class="sw-input" style="width:170px" data-testid="nav-search" placeholder="Jump to section...">
+- <span class="sw-status-pill" data-testid="nav-status">Idle</span>
+- <button class="sw-btn sw-btn-dark sw-btn-sm" data-testid="nav-cta" type="button">Launch Studio</button>
+In JS: typing in nav-search updates nav-status to show matched section name; clicking nav-cta updates nav-status to "Workspace ready".`,
     verifySpec: [
       {
         name: "Brand header rendered",
@@ -56,7 +58,7 @@ Include:
     sectionId: "hero",
     title: "Hero & Live Throughput Estimator",
     order: 1,
-    expectedHeight: 450,
+    expectedHeight: 460,
     requiredTestIds: [
       "hero-headline",
       "hero-agents-slider",
@@ -64,17 +66,20 @@ Include:
       "hero-primary-cta",
       "hero-cta-feedback"
     ],
-    designSpec: `Build a high-impact editorial light-mode Hero section (padding 64px 40px, 2-column CSS grid: 1.15fr 0.85fr, gap 48px, subtle architectural dot grid on #F8F9FA).
+    designSpec: `Wrap in <div class="sw-band"><div class="sw-hero-grid">.
 Left column:
-- Monospace eyebrow tag (no emoji, no purple)
-- Bold Space Grotesk H1 [data-testid="hero-headline"] (48-56px, line-height 1.06, #111318)
-- Concise 2-line editorial lead paragraph (#525B68)
-- Primary CTA button [data-testid="hero-primary-cta"] (#0D99FF blue or #111318 ink) and secondary link
-- Live status readout line [data-testid="hero-cta-feedback"] initially showing "Ready to deploy" which changes to "Swarm launch initialized" on click.
+- <div class="sw-eyebrow">LIVE PARALLEL EXECUTION</div>
+- <h1 class="sw-h1" data-testid="hero-headline"> (short, punchy 2-line display headline matching the mission prompt, max 7 words)
+- <p class="sw-lead" style="margin-top:20px"> (sharp 2-line architectural value prop)
+- <div class="sw-hero-actions">: <button class="sw-btn sw-btn-dark" data-testid="hero-primary-cta" type="button">Start Swarm</button>, <a class="sw-btn" href="#playground">Read the spec</a>
+- <div class="sw-mono" style="margin-top:14px;font-size:12px;color:#5C6573" data-testid="hero-cta-feedback">Ready to deploy</div>
 Right column:
-- Crisp white architectural card (#FFFFFF, 1px solid #E2E6EC, 12px radius, padding 28px) with an interactive concurrency estimator:
-  - Range slider <input type="range" min="5" max="50" value="12" data-testid="hero-agents-slider">
-  - Live numeric throughput readout [data-testid="hero-throughput"] showing e.g. "12 agents / 144 ops/min" that updates immediately on input/change events of the slider.`,
+- <div class="sw-card"> interactive concurrency estimator:
+  - <div class="sw-estimator-header"><span class="sw-mono" style="font-size:12px;color:#5C6573">SWARM CAPACITY</span><span class="sw-status-pill">REAL-TIME</span></div>
+  - <div class="sw-estimator-value" data-testid="hero-throughput">12 agents / 144 ops/min</div>
+  - <input class="sw-range" type="range" min="5" max="64" value="12" data-testid="hero-agents-slider">
+  - <div class="sw-estimator-meta"> with 3 clean metric mini-cells (Median Handoff, Isolated Contexts, Lock Contention).
+In JS: clicking hero-primary-cta changes hero-cta-feedback to "Swarm initialized: 12 workers live"; moving hero-agents-slider updates hero-throughput dynamically based on slider value.`,
     verifySpec: [
       {
         name: "Hero headline visible",
@@ -111,12 +116,10 @@ Right column:
       "metric-value-2",
       "metric-value-3"
     ],
-    designSpec: `Build a crisp architectural 4-column benchmark and capabilities section (padding 56px 40px, #FFFFFF background).
-Header row with section H2 on left and a segmented 2-button toggle on right:
-- [data-testid="metric-mode-live"] ("Steady Load")
-- [data-testid="metric-mode-peak"] ("Peak Burst")
-Below, a 4-column CSS grid of bordered architectural stat cards (#F8F9FA surface, 1px solid #E2E6EC, 10px radius, padding 24px) with big Space Grotesk numbers in [data-testid="metric-value-0"], [data-testid="metric-value-1"], [data-testid="metric-value-2"], [data-testid="metric-value-3"] plus clear labels.
-Clicking [data-testid="metric-mode-peak"] MUST dynamically update the text inside [data-testid="metric-value-0"] through [data-testid="metric-value-3"] to peak burst values, and clicking [data-testid="metric-mode-live"] switches them back.`,
+    designSpec: `Wrap in <div class="sw-band sw-surface">.
+Top header: <div class="sw-section-head"> with <div><div class="sw-eyebrow">DETERMINISTIC TELEMETRY</div><h2 class="sw-h2">Built for real concurrency.</h2></div> and <div class="sw-segmented"> containing <button class="sw-seg-btn active" data-testid="metric-mode-live" type="button">Steady Load</button> and <button class="sw-seg-btn" data-testid="metric-mode-peak" type="button">Peak Burst</button>.
+Below: <div class="sw-stat-grid"> with 4 <div class="sw-stat-cell"> columns, each having <div class="sw-stat-num" data-testid="metric-value-0..3"> and <div class="sw-stat-desc">.
+In JS: clicking metric-mode-peak toggles .active class and updates all 4 metric-value-0..3 numbers to peak burst values; clicking metric-mode-live restores steady values.`,
     verifySpec: [
       {
         name: "Metrics cards rendered",
@@ -143,7 +146,7 @@ Clicking [data-testid="metric-mode-peak"] MUST dynamically update the text insid
     sectionId: "playground",
     title: "Interactive Swarm Spec Playground",
     order: 3,
-    expectedHeight: 440,
+    expectedHeight: 450,
     requiredTestIds: [
       "preset-starter",
       "preset-scale",
@@ -151,14 +154,17 @@ Clicking [data-testid="metric-mode-peak"] MUST dynamically update the text insid
       "validate-config-btn",
       "config-status"
     ],
-    designSpec: `Build a 2-column Interactive Specification section (padding 64px 40px, #F8F9FA background, 0.9fr 1.1fr grid, gap 40px).
+    designSpec: `Wrap in <div class="sw-band"><div class="sw-split-grid">.
 Left column:
-- H2 headline + short explanation of declarative swarm routing, locks, and deterministic checks.
-- Two preset buttons: [data-testid="preset-starter"] ("6-Agent Starter") and [data-testid="preset-scale"] ("20-Agent Fleet") that populate the textarea with different realistic YAML specs.
+- <div class="sw-eyebrow">DECLARATIVE ROUTING</div>
+- <h2 class="sw-h2">One file orchestrates the whole swarm.</h2>
+- <p class="sw-body" style="margin-top:16px"> (concise 2-sentence explanation of locks, routing, and Playwright checks)
+- <div style="display:flex;gap:10px;margin-top:24px"> with <button class="sw-btn sw-btn-sm" data-testid="preset-starter" type="button">8-Agent Starter</button> and <button class="sw-btn sw-btn-sm" data-testid="preset-scale" type="button">24-Agent Fleet</button>.
 Right column:
-- Crisp light architectural code panel (#FFFFFF surface, 1px solid #D0D7DE, 12px radius, light header bar with filename "swarm.yaml" — NO dark mode).
-- Editable <textarea data-testid="config-editor"> (JetBrains Mono, 13px, min-height 210px, light #F6F8FA fill, #111318 text) prefilled with valid YAML.
-- Footer bar with button [data-testid="validate-config-btn"] ("Validate Spec") and live output badge [data-testid="config-status"] that parses agent count / checks for "agents:" and prints e.g. "Valid spec: 20 workers configured" or error text on click.`,
+- <div class="sw-code-win"> with <div class="sw-code-bar"><div class="sw-code-dots"><span></span><span></span><span></span></div><span class="sw-mono" style="font-size:12px;color:#5C6573">swarm.yaml</span></div>
+- <textarea class="sw-code-area" data-testid="config-editor"> prefilled with clean YAML defining agents, locks, and verification.
+- <div class="sw-code-foot"><span class="sw-status-pill" data-testid="config-status">Ready to validate</span><button class="sw-btn sw-btn-dark sw-btn-sm" data-testid="validate-config-btn" type="button">Validate Spec</button></div>
+In JS: preset buttons swap realistic YAML into config-editor and update config-status; validate-config-btn parses worker count and updates config-status with a deterministic validation summary.`,
     verifySpec: [
       {
         name: "Load 20-Agent Fleet preset",
@@ -180,18 +186,21 @@ Right column:
     sectionId: "pricing",
     title: "Pricing & Billing Switcher",
     order: 4,
-    expectedHeight: 500,
+    expectedHeight: 520,
     requiredTestIds: [
       "billing-toggle",
       "price-team",
       "select-plan-team",
       "selected-plan-note"
     ],
-    designSpec: `Build a clean 3-column Pricing section (padding 64px 40px, #FFFFFF background).
-Top bar: H2 headline on left, interactive billing toggle button [data-testid="billing-toggle"] ("Switch to Annual (Save 20%)") on right.
-3 equal cards in a CSS grid (gap 24px): Starter ($0), Team (price inside [data-testid="price-team"], default "$49/mo"), Enterprise ("Custom").
-Clicking [data-testid="billing-toggle"] MUST toggle [data-testid="price-team"] between "$49/mo" and "$39/mo" (and update toggle label).
-Team card has button [data-testid="select-plan-team"] ("Select Team") which updates [data-testid="selected-plan-note"] below the grid to confirm the chosen tier and billing cycle.`,
+    designSpec: `Wrap in <div class="sw-band sw-surface">.
+Top header: <div class="sw-section-head"> with <div><div class="sw-eyebrow">TRANSPARENT SCALE</div><h2 class="sw-h2">Priced by the size of your swarm.</h2></div> and <button class="sw-btn sw-btn-sm" data-testid="billing-toggle" type="button">Annual billing (Save 20%)</button>.
+Below: <div class="sw-pricing-grid"> with 3 <div class="sw-plan-card"> cards (middle card has class "sw-plan-card featured"):
+- Starter ($0, up to 10 agents)
+- Team (<div class="sw-plan-price" data-testid="price-team">$49/mo</div>, up to 500 agents, button <button class="sw-btn sw-btn-dark" data-testid="select-plan-team" type="button">Select Team</button>)
+- Fleet (Custom, unlimited agents, VPC)
+Below grid: <div class="sw-mono" style="margin-top:18px;font-size:12.5px;color:#5C6573" data-testid="selected-plan-note">Monthly billing active. Choose a plan to configure.</div>
+In JS: billing-toggle switches price-team between "$49/mo" and "$39/mo" and updates button text; select-plan-team updates selected-plan-note with selected tier and billing mode.`,
     verifySpec: [
       {
         name: "Toggle Annual billing pricing",
@@ -213,7 +222,7 @@ Team card has button [data-testid="select-plan-team"] ("Select Team") which upda
     sectionId: "faq",
     title: "FAQ Accordion & Footer",
     order: 5,
-    expectedHeight: 460,
+    expectedHeight: 480,
     requiredTestIds: [
       "faq-trigger-0",
       "faq-panel-0",
@@ -223,11 +232,11 @@ Team card has button [data-testid="select-plan-team"] ("Select Team") which upda
       "footer-submit",
       "footer-feedback"
     ],
-    designSpec: `Build an interactive FAQ Accordion + clean architectural Footer (padding 64px 40px 48px, #F8F9FA background).
-Top area: 3 crisp accordion items with clickable buttons [data-testid="faq-trigger-0"], [data-testid="faq-trigger-1"], [data-testid="faq-trigger-2"] and corresponding collapsible answer panels [data-testid="faq-panel-0"], [data-testid="faq-panel-1"], [data-testid="faq-panel-2"]. Initially panel 0 is closed (display:none or hidden) and clicking trigger toggles its visibility and aria-expanded attribute!
-Bottom area (separated by 1px solid #E2E6EC border-top, margin-top 48px, padding-top 32px):
-- Brand + copyright on left
-- Compact email signup form on right with <input type="email" data-testid="footer-email" placeholder="you@company.com">, submit button [data-testid="footer-submit"] ("Subscribe"), and feedback text [data-testid="footer-feedback"] that confirms subscription with the entered email on submit/click (preventDefault so page does not reload!).`,
+    designSpec: `Wrap in <div class="sw-band">.
+Header: <div class="sw-eyebrow">ENGINEERING FAQ</div><h2 class="sw-h2" style="margin-bottom:28px">How it works under the hood.</h2>
+List: <div class="sw-faq-list"> with 3 <div class="sw-faq-item"> entries, each with <button class="sw-faq-trigger" data-testid="faq-trigger-0..2" type="button"> and <div class="sw-faq-panel" data-testid="faq-panel-0..2" hidden>.
+Footer: <footer class="sw-footer-bar"> with brand + copyright on left, and <form class="sw-footer-form"> on right containing <input class="sw-input" type="email" data-testid="footer-email" placeholder="you@company.com">, <button class="sw-btn sw-btn-dark sw-btn-sm" data-testid="footer-submit" type="submit">Subscribe</button>, and <span class="sw-mono" style="font-size:12px;color:#0F766E" data-testid="footer-feedback"></span>.
+In JS: clicking any faq-trigger toggles the hidden attribute on its matching faq-panel; submitting the form (e.preventDefault()) validates footer-email and writes confirmation into footer-feedback.`,
     verifySpec: [
       {
         name: "Expand FAQ item 1",
@@ -260,8 +269,9 @@ export const EXTRA_SCALE_BLUEPRINTS: SectionBlueprint[] = [
     order: 3.5,
     expectedHeight: 360,
     requiredTestIds: ["arch-tab-locks", "arch-tab-cdp", "arch-detail"],
-    designSpec: `Build a clean interactive Architecture Breakdown section (padding 56px 40px, #FFFFFF background).
-Include 3 clickable layer tabs including [data-testid="arch-tab-locks"] ("Lock & DAG Coordinator") and [data-testid="arch-tab-cdp"] ("Isolated BrowserContexts") that dynamically update the technical specification panel [data-testid="arch-detail"].`,
+    designSpec: `Wrap in <div class="sw-band sw-surface">.
+Header: <div class="sw-eyebrow">SYSTEM ARCHITECTURE</div><h2 class="sw-h2" style="margin-bottom:24px">Zero focus stealing, deterministic verification.</h2>
+Include <div class="sw-tabs"> with 3 clickable <button class="sw-tab-btn" type="button"> tabs including data-testid="arch-tab-locks" ("Lock & DAG Coordinator") and data-testid="arch-tab-cdp" ("Isolated BrowserContexts") that dynamically update <div class="sw-card" data-testid="arch-detail" style="margin-top:20px">.`,
     verifySpec: [
       {
         name: "Inspect Isolated BrowserContexts tab",
@@ -278,8 +288,9 @@ Include 3 clickable layer tabs including [data-testid="arch-tab-locks"] ("Lock &
     order: 4.5,
     expectedHeight: 320,
     requiredTestIds: ["case-filter-all", "case-filter-qa", "case-count"],
-    designSpec: `Build an editorial Engineering Case Studies strip (padding 56px 40px, #F8F9FA background).
-Include filter buttons [data-testid="case-filter-all"] ("All Teams") and [data-testid="case-filter-qa"] ("QA Fleets") that filter 3 case study cards and update the counter text in [data-testid="case-count"].`,
+    designSpec: `Wrap in <div class="sw-band">.
+Header: <div class="sw-section-head"> with <div><div class="sw-eyebrow">PRODUCTION TEAMS</div><h2 class="sw-h2">Shipped by real swarms.</h2></div> and <div class="sw-segmented"> containing <button class="sw-seg-btn active" data-testid="case-filter-all" type="button">All Teams</button> and <button class="sw-seg-btn" data-testid="case-filter-qa" type="button">QA Fleets</button>.
+Below: <div class="sw-mono" style="font-size:12px;color:#5C6573;margin-bottom:16px" data-testid="case-count">Showing 3 deployments</div> and <div class="sw-pricing-grid"> with 3 crisp <div class="sw-card"> case study cards filtered dynamically by clicking the buttons.`,
     verifySpec: [
       {
         name: "Filter case studies by QA Fleets",

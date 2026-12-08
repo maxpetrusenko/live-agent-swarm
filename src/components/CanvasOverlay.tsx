@@ -37,7 +37,27 @@ export function CanvasOverlay({
           ];
           return (
             <g key={`box-${agent.id}`}>
-              {/* Subtle dashed alignment guides to canvas edges */}
+              {/* Crisp red alignment guides to left/top canvas axis like swarm-site */}
+              <line
+                x1={0}
+                x2={canvasWidth}
+                y1={box.y}
+                y2={box.y}
+                stroke="#F24E1E"
+                strokeWidth={0.85}
+                opacity={tone === "active" ? 0.32 : 0}
+              />
+              <line
+                x1={box.x}
+                x2={box.x}
+                y1={0}
+                y2={canvasHeight}
+                stroke="#F24E1E"
+                strokeWidth={0.85}
+                opacity={tone === "active" ? 0.25 : 0}
+              />
+
+              {/* Dashed ruler connectors */}
               <line
                 x1={0}
                 x2={box.x}
@@ -45,8 +65,8 @@ export function CanvasOverlay({
                 y2={box.y + box.height / 2}
                 stroke={stroke}
                 strokeWidth={1}
-                strokeDasharray="3 3"
-                opacity={0.45}
+                strokeDasharray="2 2"
+                opacity={0.55}
               />
               <line
                 x1={box.x + box.width / 2}
@@ -55,22 +75,20 @@ export function CanvasOverlay({
                 y2={box.y}
                 stroke={stroke}
                 strokeWidth={1}
-                strokeDasharray="3 3"
-                opacity={0.35}
+                strokeDasharray="2 2"
+                opacity={0.4}
               />
 
-              {/* Tint fill on error or active lock */}
               {tone === "error" && (
                 <rect
                   x={box.x}
                   y={box.y}
                   width={box.width}
                   height={box.height}
-                  fill="rgba(229, 72, 77, 0.08)"
+                  fill="rgba(229, 72, 77, 0.09)"
                 />
               )}
 
-              {/* Bounding box outline */}
               <rect
                 x={box.x}
                 y={box.y}
@@ -78,10 +96,9 @@ export function CanvasOverlay({
                 height={box.height}
                 fill="none"
                 stroke={stroke}
-                strokeWidth={tone === "error" ? 2 : 1.25}
+                strokeWidth={tone === "error" ? 1.8 : 1.1}
               />
 
-              {/* Figma 7x7 white corner handles */}
               {corners.map(([cx, cy], idx) => (
                 <rect
                   key={idx}
@@ -91,7 +108,7 @@ export function CanvasOverlay({
                   height={7}
                   fill="#FFFFFF"
                   stroke={stroke}
-                  strokeWidth={1.25}
+                  strokeWidth={1.1}
                 />
               ))}
             </g>
